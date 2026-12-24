@@ -1,0 +1,58 @@
+baseURL = 'https://sawa-aaaa.github.io/'
+locale = 'zh-cn'
+defaultContentLanguage = 'zh-cn'
+title = 'SAWA的博客'
+hasCJKLanguage = true
+enableRobotsTXT = true
+
+[pagination]
+  pagerSize = 20
+
+[markup.highlight]
+  style = 'monokai'
+  noClasses = true
+
+[params]
+  description = 'SAWA的博客'
+  author = 'sawa'
+  authorId = 'sawa'
+  boardName = '文章版'
+
+[params.ui]
+  logo = 'SAWA'
+  logoAccent = '的博客'
+  tagline = ''
+
+  idPrefix = 'ID:'
+  poLabel = 'PO'
+
+  noticeTitle = '※文章版'
+  noticeBody = ''
+
+  colNo = 'No.'
+  colTitle = '标题'
+  colAuthor = '作者'
+  colReply = '回复'
+  colLastReply = '最后回复'
+  emptyList = '本版尚无主题。'
+  boardStats = '主题 %d · 回复 %d'
+  listCount = '共 %d 个主题。'
+
+  lastModified = '（最后修改：%s）'
+  threadStatus = ''
+  backLabel = '返回'
+  prevThread = '上一篇'
+  nextThread = '下一篇'
+
+  tagsNote = '按字符顺序排列。'
+  footerQuote = '记录一些事情'
+  footerNote = ' 喜欢您来 '
+  notFoundTitle = '啊哦'
+  notFoundMeta = '页面不存在'
+
+  toTop = '↑ 顶部'
+  toTopTitle = '回到顶部'
+  paginationPrev = '‹ 上一页'
+  paginationNext = '下一页 ›'
+  paginationInfo = '第 %d / %d 页'
+  weekdays = '日,一,二,三,四,五,六'

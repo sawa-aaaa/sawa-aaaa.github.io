@@ -1,0 +1,14 @@
+# Hugo build output
+/public/
+/resources/
+.hugo_build.lock
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# 本地草稿，不同步到 GitHub
+/drafts-local/
+
+# temporary local browser profile (safe to delete)
+/.ref/
