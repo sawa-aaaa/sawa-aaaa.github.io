@@ -1,0 +1,16 @@
+{{- $pages := where site.RegularPages "Section" "posts" -}}
+<section class="profile-strip">
+  <div class="profile-avatar">
+    <img src="{{ "avatar.jpg" | relURL }}" alt="{{ site.Params.ui.logo }}{{ site.Params.ui.logoAccent }}">
+  </div>
+  <div class="profile-main">
+    <div class="profile-name"><a href="{{ "/" | relURL }}">{{ site.Params.ui.logo }}<span class="island">{{ site.Params.ui.logoAccent }}</span></a></div>
+    <nav class="profile-nav">
+      <a class="profile-board{{ if .IsHome }} active{{ end }}" href="{{ "/" | relURL }}">{{ site.Params.boardName }}</a>
+      <span class="profile-stats">{{ printf site.Params.ui.boardStats (len $pages) 0 }}</span>
+      {{- range site.Taxonomies.tags.ByCount }}
+      <a href="{{ .Page.RelPermalink }}"{{ if eq $.RelPermalink .Page.RelPermalink }} class="active"{{ end }}>{{ .Page.Title }}</a>
+      {{- end }}
+    </nav>
+  </div>
+</section>

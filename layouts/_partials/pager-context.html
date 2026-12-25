@@ -1,0 +1,12 @@
+{{- $page := .page -}}
+{{- $pages := .pages -}}
+{{- $key := .key -}}
+{{- $param := .param -}}
+{{- $suffix := "" -}}
+{{- with $param }}{{ $suffix = printf "?tag=%s" (. | urlquery) }}{{ end -}}
+{{- $idx := -1 -}}
+{{- range $i, $p := $pages }}{{ if eq $p.RelPermalink $page.RelPermalink }}{{ $idx = $i }}{{ end }}{{ end -}}
+<div class="pager-context" data-context="{{ $key }}"{{ with $param }} data-param="{{ . }}"{{ end }}>
+  {{- if gt $idx 0 }}{{ $prev := index $pages (sub $idx 1) }}<a data-dir="prev" href="{{ $prev.RelPermalink }}{{ $suffix }}">&lt; {{ site.Params.ui.prevThread }} / {{ $prev.Title }}</a>{{ end -}}
+  {{- if and (ge $idx 0) (lt (add $idx 1) (len $pages)) }}{{ $next := index $pages (add $idx 1) }}<a data-dir="next" href="{{ $next.RelPermalink }}{{ $suffix }}">{{ site.Params.ui.nextThread }} / {{ $next.Title }} &gt;</a>{{ end -}}
+</div>

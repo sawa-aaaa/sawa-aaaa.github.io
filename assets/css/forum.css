@@ -566,3 +566,65 @@ body {
 .pagination a:hover { background: #222222; }
 
 ::selection { background: #e4e4e4; color: #141414; }
+
+/* ---------------- 首页个人资料条 ---------------- */
+
+.profile-strip {
+  display: grid;
+  grid-template-columns: 1fr 4fr;
+  margin: 12px 0 10px;
+}
+.profile-avatar {
+  padding: 10px;
+}
+.profile-avatar img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border: 2px solid #cfcfcf;
+  background: #111111;
+  filter: contrast(1.03) saturate(0.9);
+}
+.profile-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px 16px;
+}
+.profile-name {
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  color: #e4e4e4;
+}
+.profile-name a,
+.profile-name a:visited { color: #e4e4e4; }
+.profile-name .island { color: var(--accent); }
+.profile-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 13px;
+}
+.profile-nav a { color: #8fb8ee; }
+.profile-nav a:hover { color: #ffffff; }
+.profile-nav .profile-board { color: #e4e4e4; font-weight: bold; }
+.profile-nav a.active { color: #ffffff; font-weight: bold; }
+.profile-stats { color: var(--muted); font-size: 11px; }
+
+@media (max-width: 700px) {
+  .profile-strip { grid-template-columns: 96px minmax(0, 1fr); }
+  .profile-avatar { padding: 8px; }
+  .profile-main { padding: 10px; }
+  .profile-name { font-size: 16px; }
+  .profile-nav { gap: 4px 10px; font-size: 12px; }
+  .profile-stats { display: none; }
+}

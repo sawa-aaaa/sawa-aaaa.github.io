@@ -5,7 +5,8 @@
 </head>
 <body id="top">
   <div class="container">
-    {{ partial "header.html" . }}
+    {{- if .IsPage }}{{ partial "header.html" . }}{{ end }}
+    {{- if not .IsPage }}{{ partial "profile-strip.html" . }}{{ end }}
     <main id="main">
       {{ block "main" . }}{{ end }}
     </main>

@@ -1,4 +1,9 @@
 {{ define "main" }}
+{{- $page := . -}}
+{{- $allPages := where site.RegularPages "Section" "posts" -}}
+{{- $allPages = $allPages.ByDate -}}
+{{- $idx := -1 -}}
+{{- range $i, $p := $allPages }}{{ if eq $p.RelPermalink $page.RelPermalink }}{{ $idx = $i }}{{ end }}{{ end -}}
 <nav class="breadcrumb">
   <a href="{{ "/" | relURL }}">{{ site.Params.boardName }}</a> <span>&gt;&gt;</span> {{ .Title }}
 </nav>
@@ -23,10 +28,50 @@
     {{- if .Lastmod.After .Date }}<span class="post-edited">{{ printf site.Params.ui.lastModified (partial "time.html" .Lastmod) }}</span>{{ end }}
   </div>
 </article>
-<nav class="thread-nav">
+<nav class="thread-nav" id="thread-nav">
   <a href="{{ "/" | relURL }}">&lt;&lt; {{ site.Params.ui.backLabel }}{{ site.Params.boardName }}</a>
   <span class="spacer"></span>
-  {{- with .PrevInSection }}<a href="{{ .RelPermalink }}">&lt; {{ site.Params.ui.prevThread }}</a>{{ end }}
-  {{- with .NextInSection }}<a href="{{ .RelPermalink }}">{{ site.Params.ui.nextThread }} &gt;</a>{{ end }}
+  <span class="pager-slot" data-dir="prev">{{ if gt $idx 0 }}{{ $prev := index $allPages (sub $idx 1) }}<a href="{{ $prev.RelPermalink }}">&lt; {{ site.Params.ui.prevThread }} / {{ $prev.Title }}</a>{{ end }}</span>
+  <span class="pager-slot" data-dir="next">{{ if and (ge $idx 0) (lt (add $idx 1) (len $allPages)) }}{{ $next := index $allPages (add $idx 1) }}<a href="{{ $next.RelPermalink }}">{{ site.Params.ui.nextThread }} / {{ $next.Title }} &gt;</a>{{ end }}</span>
 </nav>
+<div id="pager-contexts" hidden>
+  {{- partial "pager-context.html" (dict "page" $page "pages" $allPages "key" "all" "param" "") -}}
+  {{- range .Params.tags }}
+    {{- $tag := . }}
+    {{- $tagPages := where site.RegularPages "Section" "posts" }}
+    {{- $tagPages = where $tagPages "Params.tags" "intersect" (slice $tag) }}
+    {{- $tagPages = $tagPages.ByDate }}
+    {{- partial "pager-context.html" (dict "page" $page "pages" $tagPages "key" $tag "param" $tag) -}}
+  {{- end }}
+</div>
+<script>
+(() => {
+  const box = document.getElementById("pager-contexts");
+  const nav = document.getElementById("thread-nav");
+  if (!box || !nav) return;
+  const contexts = Array.prototype.slice.call(box.querySelectorAll(".pager-context"));
+  const slots = nav.querySelectorAll(".pager-slot");
+  const byParam = (value) => contexts.find((c) => (c.dataset.param || "") === value);
+  let chosen = null;
+
+  const queryTag = new URLSearchParams(location.search).get("tag");
+  if (queryTag) chosen = byParam(queryTag);
+
+  if (!chosen && document.referrer) {
+    try {
+      const refPath = decodeURIComponent(new URL(document.referrer).pathname);
+      chosen = contexts.find((c) => c.dataset.param && refPath.indexOf("/tags/" + c.dataset.param + "/") !== -1);
+    } catch (_) {}
+  }
+
+  if (!chosen) chosen = byParam("") || contexts[0];
+  if (!chosen) return;
+
+  Array.prototype.forEach.call(slots, (slot) => {
+    const src = chosen.querySelector('[data-dir="' + slot.dataset.dir + '"]');
+    slot.innerHTML = "";
+    if (src) slot.appendChild(src.cloneNode(true));
+  });
+})();
+</script>
 {{ end }}
