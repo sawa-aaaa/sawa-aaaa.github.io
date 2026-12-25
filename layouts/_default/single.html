@@ -23,7 +23,6 @@
     {{- if .Lastmod.After .Date }}<span class="post-edited">{{ printf site.Params.ui.lastModified (partial "time.html" .Lastmod) }}</span>{{ end }}
   </div>
 </article>
-<div class="thread-status">{{ printf site.Params.ui.threadStatus 0 .WordCount (partial "time.html" .Date) }}</div>
 <nav class="thread-nav">
   <a href="{{ "/" | relURL }}">&lt;&lt; {{ site.Params.ui.backLabel }}{{ site.Params.boardName }}</a>
   <span class="spacer"></span>
