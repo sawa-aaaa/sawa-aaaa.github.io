@@ -39,6 +39,8 @@ content/posts/2026-12-25.md
 
 文章顶部的 `+++` 之间是 front matter，下面是正文。
 
+写正文时，**段落之间要空一行**；如果每段只有单个换行，Hugo 会把它们合并成同一段。
+
 本地草稿放在 `drafts-local/`，该目录已被 `.gitignore` 忽略，不会同步到 GitHub；需要发布时再移进 `content/posts/`。
 
 ### 新建文章
