@@ -20,6 +20,8 @@ layouts/          页面模板
 assets/css/       样式（forum.css）
 static/           favicon 等静态文件
 hugo.toml         站点配置与文案
+sync.bat           双击一键同步到 GitHub
+sync.ps1           同步脚本（构建检查、提交、推送）
 .github/workflows/deploy.yml   GitHub Pages 自动部署
 ```
 
@@ -183,6 +185,37 @@ git push
 **https://sawa-aaaa.github.io/**
 
 如果浏览器还是旧内容，按 `Ctrl+F5` 强制刷新。
+
+### 一键同步
+
+不想每次手敲 Git 命令，可以直接双击仓库根目录的：
+
+```text
+sync.bat
+```
+
+它会：
+
+1. 用 `hugo` 做一次正式构建检查（草稿不参与）
+2. 执行 `git add -A`
+3. 自动提交，默认提交信息为 `sync: 日期 时间`
+4. 检测本机 `7897` 端口代理，有则经代理推送，没有则直接推送
+5. 结束后暂停并显示结果
+
+也可以从命令行运行并自定义提交说明：
+
+```powershell
+cd C:\Users\35034\sawa-blog
+.\sync.ps1 -Message "post: 文章标题"
+```
+
+如果代理端口不是 `7897`：
+
+```powershell
+.\sync.ps1 -ProxyPort 7897
+```
+
+注意：脚本会同步当前仓库里所有未提交的改动，执行前可以先用 `git status` 看一下。`drafts-local/` 和 `public/` 已被忽略，不会被提交。
 
 ### 如果 push 连不上 GitHub
 
